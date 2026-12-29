@@ -1,0 +1,16 @@
+<mujoco model="arm_and_hand">
+  <include file="arm_hand_core.xml"/>
+  <visual><headlight ambient=".32 .32 .33" diffuse=".28 .28 .29" specular=".1 .1 .1"/><quality shadowsize="8192" offsamples="8"/><map znear="0.01" zfar="30" force="0.004"/><scale forcewidth="0.012" contactwidth="0.02" contactheight="0.006"/><rgba contactforce="1 .55 .1 1" contactpoint="1 .8 .2 1"/><global offwidth="1920" offheight="1080"/></visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.74 0.80 0.86" rgb2="0.95 0.96 0.97" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.66 0.67 0.69" rgb2="0.55 0.56 0.58" markrgb=".8 .8 .8" width="300" height="300"/>
+    <material name="grid" texture="grid" texrepeat="8 8" texuniform="true" reflectance="0.12"/>
+  </asset>
+  <worldbody>
+    <light pos="0.8 -1.3 2.0" dir="-0.4 0.55 -1" type="directional" diffuse="0.72 0.71 0.69" castshadow="true"/>
+    <light pos="-1.2 -0.6 1.4" dir="0.7 0.3 -0.8" type="directional" diffuse="0.24 0.25 0.28" castshadow="false"/>
+    <geom name="floor" type="plane" size="4 4 0.05" material="grid" contype="1" conaffinity="3" friction="0.8 0.01 0.0002"/>
+    <body name="table" pos="0.02 -0.46 0.11"><geom type="cylinder" size="0.055 0.11" rgba=".20 .21 .23 1" contype="1" conaffinity="3" friction="0.7 0.01 0.0002"/></body>
+    <body name="can" pos="0.02 -0.46 0.2805"><freejoint name="can"/><geom name="can" type="cylinder" size="0.029 0.060" mass="0.25" rgba="0.96 0.62 0.12 1" contype="1" conaffinity="3" condim="4" friction="0.9 0.01 0.0002" solref="0.006 1"/></body>
+  </worldbody>
+</mujoco>

@@ -14,6 +14,7 @@ Tested on plastic flowers, with lycopodium powder standing in for pollen.
 | `pollen_ML.py` | Measures how much of a tape swatch is covered in powder, using CLAHE, Otsu thresholding and an HSV color range | Folders of swatch photos; change the paths in the file |
 | `simulation/` | Model of the two bending segments, with inverse kinematics | Any computer |
 | `disk_stress/` | Stress in one printed disk under a tendon's pull | Any computer |
+| `arm_hand_sim/` | A separate project: a 7-joint arm and hand in MuJoCo | Any computer |
 
 ## Running
 
@@ -53,14 +54,22 @@ python disk_stress.py                  # about a minute
 
 ![Stress in the first disk and in v4](disk_stress/disk_stress.png)
 
-One tendon pulls with 74 N, the calculated limit of what a NEMA-23 can hold, while the center is held. The v4 disk uses 7% less plastic than the first one,
-and its highest stress is about the same (4.9 MPa in both). The model treats the print as solid PLA.
+One tendon pulls with 74 N, the calculated limit of what a NEMA-23 can hold, while the center is held.
+The v4 disk uses 7% less plastic than the first one, and its highest stress is about the same (4.9 MPa in both).
+The model treats the print as solid PLA.
+
+## Arm and hand simulation
+
+![The 7-joint arm picking up a can](arm_hand_sim/grasp.gif)
+
+A different arm, in simulation only. It picks up a can using joint angles from
+[kinfast](https://github.com/VihanAggarwal/kinfast). How to run it is in [`arm_hand_sim/`](arm_hand_sim/README.md).
 
 ## What this is not
 
-These are separate test scripts, not one program that pollinates a flower from start to finish.
+The soft arm's files are separate test scripts, not one program that pollinates a flower from start to finish.
 `camera_stream.py` detects the pistil but does not move the arm.
-The simulated arm is a model on a computer. The real arm has not run its inverse kinematics.
+The simulated soft arm is a model on a computer. The real arm has not run its inverse kinematics.
 
 ## Notes
 

@@ -1,0 +1,4 @@
+mujoco
+numpy
+torch
+kinfast @ git+https://github.com/VihanAggarwal/kinfast

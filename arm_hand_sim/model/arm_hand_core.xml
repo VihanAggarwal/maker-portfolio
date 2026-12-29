@@ -1,0 +1,224 @@
+<mujoco>
+  <!-- Seven-axis arm with the robot hand on it. Units: m, kg, s, N, rad (joint ranges below are in degrees).
+       Shapes, masses, joint places, joint limits and torque limits come from the design.
+       GUESSES, to be replaced by measurements: armature (typical rotor inertia x ratio^2), damping, frictionloss, kp,
+       friction coefficients. -->
+  <compiler angle="degree" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="4"/>
+  <statistic center="0 -0.15 0.3" extent="0.9"/>
+  <visual><global offwidth="1920" offheight="1080"/></visual>
+  <default>
+    <default class="arm">
+      <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/></default>
+      <default class="collision"><geom group="3" contype="1" conaffinity="1" friction="0.4 0.005 0.0001" rgba="0.3 0.6 1 0.35"/></default>
+      <default class="rigid_finger"><geom group="3" contype="2" conaffinity="1" condim="4" friction="0.6 0.01 0.0002" rgba="1 0.6 0.2 0.5"/></default>
+      <default class="soft_foot"><geom group="3" contype="2" conaffinity="1" friction="0.6 0.01 0.0002" rgba="1 0.4 0.2 0.5"/></default>
+      <default class="soft_pad"><geom group="3" contype="2" conaffinity="1" condim="4" friction="0.6 0.01 0.0002" solref="0.008 1" solimp="0.9 0.95 0.001" rgba="1 0.4 0.2 0.5"/></default>
+      <default class="soft_joint"><joint axis="0 1 0" range="-50 50" armature="2e-5" damping="1e-4"/></default>
+      <default class="finger"><geom type="mesh" group="3" contype="2" conaffinity="0" condim="4" friction="0.9 0.01 0.0002" solref="0.006 1" rgba="1 0.6 0.2 0.5"/></default>
+      <default class="mark"><site size="0.004" rgba="0.1 0.9 0.3 1" group="4"/></default>
+    </default>
+  </default>
+  <asset>
+    <material name="white" rgba=".93 .93 .92 1" specular="0.3" shininess="0.45"/>
+    <material name="black" rgba=".085 .088 .097 1" specular="0.3" shininess="0.45"/>
+    <material name="rubber" rgba=".16 .17 .18 1" specular="0.3" shininess="0.45"/>
+    <material name="metal" rgba=".60 .62 .65 1" specular="0.7" shininess="0.7"/>
+    <mesh name="hull_turret" file="hull_turret.stl" maxhullvert="48"/>
+    <mesh name="hull_shoulder_hub" file="hull_shoulder_hub.stl" maxhullvert="48"/>
+    <mesh name="hull_upper_arm" file="hull_upper_arm.stl" maxhullvert="48"/>
+    <mesh name="hull_elbow_hub" file="hull_elbow_hub.stl" maxhullvert="48"/>
+    <mesh name="hull_forearm" file="hull_forearm.stl" maxhullvert="48"/>
+    <mesh name="hull_hand_hub" file="hull_hand_hub.stl" maxhullvert="48"/>
+  <mesh name="flange_black" file="flange_black.stl"/>
+    <mesh name="flange_metal" file="flange_metal.stl"/>
+    <mesh name="hull_flange" file="hull_flange.stl" maxhullvert="40"/>
+    <mesh name="base_white" file="base_white.stl"/>
+    <mesh name="base_black" file="base_black.stl"/>
+    <mesh name="base_metal" file="base_metal.stl"/>
+    <mesh name="turret_white" file="turret_white.stl"/>
+    <mesh name="turret_black" file="turret_black.stl"/>
+    <mesh name="turret_metal" file="turret_metal.stl"/>
+    <mesh name="shoulder_hub_white" file="shoulder_hub_white.stl"/>
+    <mesh name="shoulder_hub_black" file="shoulder_hub_black.stl"/>
+    <mesh name="shoulder_hub_metal" file="shoulder_hub_metal.stl"/>
+    <mesh name="upper_arm_white" file="upper_arm_white.stl"/>
+    <mesh name="upper_arm_black" file="upper_arm_black.stl"/>
+    <mesh name="upper_arm_metal" file="upper_arm_metal.stl"/>
+    <mesh name="elbow_hub_white" file="elbow_hub_white.stl"/>
+    <mesh name="elbow_hub_black" file="elbow_hub_black.stl"/>
+    <mesh name="elbow_hub_metal" file="elbow_hub_metal.stl"/>
+    <mesh name="forearm_white" file="forearm_white.stl"/>
+    <mesh name="forearm_black" file="forearm_black.stl"/>
+    <mesh name="forearm_metal" file="forearm_metal.stl"/>
+    <mesh name="wrist_hub_black" file="wrist_hub_black.stl"/>
+    <mesh name="wrist_hub_metal" file="wrist_hub_metal.stl"/>
+    <mesh name="palm_white" file="palm_white.stl"/>
+    <mesh name="palm_black" file="palm_black.stl"/>
+    <mesh name="palm_rubber" file="palm_rubber.stl"/>
+    <mesh name="palm_metal" file="palm_metal.stl"/>
+    <mesh name="hull_palm" file="hull_palm.stl" maxhullvert="40"/>
+    <mesh name="index_1_black" file="index_1_black.stl"/>
+    <mesh name="index_1_metal" file="index_1_metal.stl"/>
+    <mesh name="hull_index_1" file="hull_index_1.stl" maxhullvert="40"/>
+    <mesh name="index_2_white" file="index_2_white.stl"/>
+    <mesh name="index_2_black" file="index_2_black.stl"/>
+    <mesh name="index_2_rubber" file="index_2_rubber.stl"/>
+    <mesh name="index_2_metal" file="index_2_metal.stl"/>
+    <mesh name="hull_index_2" file="hull_index_2.stl" maxhullvert="40"/>
+    <mesh name="index_3_white" file="index_3_white.stl"/>
+    <mesh name="index_3_black" file="index_3_black.stl"/>
+    <mesh name="index_3_metal" file="index_3_metal.stl"/>
+    <mesh name="hull_index_3" file="hull_index_3.stl" maxhullvert="40"/>
+    <mesh name="index_4_rubber" file="index_4_rubber.stl"/>
+    <mesh name="hull_index_4" file="hull_index_4.stl" maxhullvert="40"/>
+    <mesh name="middle_1_black" file="middle_1_black.stl"/>
+    <mesh name="middle_1_metal" file="middle_1_metal.stl"/>
+    <mesh name="hull_middle_1" file="hull_middle_1.stl" maxhullvert="40"/>
+    <mesh name="middle_2_white" file="middle_2_white.stl"/>
+    <mesh name="middle_2_black" file="middle_2_black.stl"/>
+    <mesh name="middle_2_rubber" file="middle_2_rubber.stl"/>
+    <mesh name="middle_2_metal" file="middle_2_metal.stl"/>
+    <mesh name="hull_middle_2" file="hull_middle_2.stl" maxhullvert="40"/>
+    <mesh name="middle_3_white" file="middle_3_white.stl"/>
+    <mesh name="middle_3_black" file="middle_3_black.stl"/>
+    <mesh name="middle_3_metal" file="middle_3_metal.stl"/>
+    <mesh name="hull_middle_3" file="hull_middle_3.stl" maxhullvert="40"/>
+    <mesh name="middle_4_rubber" file="middle_4_rubber.stl"/>
+    <mesh name="hull_middle_4" file="hull_middle_4.stl" maxhullvert="40"/>
+    <mesh name="ring_1_black" file="ring_1_black.stl"/>
+    <mesh name="ring_1_metal" file="ring_1_metal.stl"/>
+    <mesh name="hull_ring_1" file="hull_ring_1.stl" maxhullvert="40"/>
+    <mesh name="ring_2_white" file="ring_2_white.stl"/>
+    <mesh name="ring_2_black" file="ring_2_black.stl"/>
+    <mesh name="ring_2_rubber" file="ring_2_rubber.stl"/>
+    <mesh name="ring_2_metal" file="ring_2_metal.stl"/>
+    <mesh name="hull_ring_2" file="hull_ring_2.stl" maxhullvert="40"/>
+    <mesh name="ring_3_white" file="ring_3_white.stl"/>
+    <mesh name="ring_3_black" file="ring_3_black.stl"/>
+    <mesh name="ring_3_metal" file="ring_3_metal.stl"/>
+    <mesh name="hull_ring_3" file="hull_ring_3.stl" maxhullvert="40"/>
+    <mesh name="ring_4_rubber" file="ring_4_rubber.stl"/>
+    <mesh name="hull_ring_4" file="hull_ring_4.stl" maxhullvert="40"/>
+    <mesh name="little_1_black" file="little_1_black.stl"/>
+    <mesh name="little_1_metal" file="little_1_metal.stl"/>
+    <mesh name="hull_little_1" file="hull_little_1.stl" maxhullvert="40"/>
+    <mesh name="little_2_white" file="little_2_white.stl"/>
+    <mesh name="little_2_black" file="little_2_black.stl"/>
+    <mesh name="little_2_rubber" file="little_2_rubber.stl"/>
+    <mesh name="little_2_metal" file="little_2_metal.stl"/>
+    <mesh name="hull_little_2" file="hull_little_2.stl" maxhullvert="40"/>
+    <mesh name="little_3_white" file="little_3_white.stl"/>
+    <mesh name="little_3_black" file="little_3_black.stl"/>
+    <mesh name="little_3_metal" file="little_3_metal.stl"/>
+    <mesh name="hull_little_3" file="hull_little_3.stl" maxhullvert="40"/>
+    <mesh name="little_4_rubber" file="little_4_rubber.stl"/>
+    <mesh name="hull_little_4" file="hull_little_4.stl" maxhullvert="40"/>
+    <mesh name="thumb_1_black" file="thumb_1_black.stl"/>
+    <mesh name="thumb_1_metal" file="thumb_1_metal.stl"/>
+    <mesh name="hull_thumb_1" file="hull_thumb_1.stl" maxhullvert="40"/>
+    <mesh name="thumb_2_white" file="thumb_2_white.stl"/>
+    <mesh name="thumb_2_black" file="thumb_2_black.stl"/>
+    <mesh name="thumb_2_rubber" file="thumb_2_rubber.stl"/>
+    <mesh name="thumb_2_metal" file="thumb_2_metal.stl"/>
+    <mesh name="hull_thumb_2" file="hull_thumb_2.stl" maxhullvert="40"/>
+    <mesh name="thumb_3_white" file="thumb_3_white.stl"/>
+    <mesh name="thumb_3_black" file="thumb_3_black.stl"/>
+    <mesh name="thumb_3_rubber" file="thumb_3_rubber.stl"/>
+    <mesh name="thumb_3_metal" file="thumb_3_metal.stl"/>
+    <mesh name="hull_thumb_3" file="hull_thumb_3.stl" maxhullvert="40"/>
+    <mesh name="thumb_4_rubber" file="thumb_4_rubber.stl"/>
+    <mesh name="hull_thumb_4" file="hull_thumb_4.stl" maxhullvert="40"/>
+    </asset>
+  <worldbody>
+    <body name="base" pos="0 0 0" childclass="arm">
+      <inertial pos="-7.5161e-06 5.76122e-05 0.0789566" mass="1.93079" fullinertia="0.00450833 0.00454692 0.00345694 6.82014e-09 1.24215e-06 -7.66041e-07"/>
+      <geom class="visual" mesh="base_white" material="white"/><geom class="visual" mesh="base_black" material="black"/><geom class="visual" mesh="base_metal" material="metal"/>
+        <geom class="collision" type="cylinder" size="0.105 0.008" pos="0 0 0.008"/><geom class="collision" type="cylinder" size="0.075 0.037" pos="0 0 0.053"/><geom class="collision" type="cylinder" size="0.055" fromto="0 0 0.09 0 0 0.1455"/>
+      <body name="turret" pos="0 0 0.09">
+        <joint name="joint1_base" axis="0 0 1" range="-165 165" armature="0.07203" damping="1.5" frictionloss="0.605" actuatorfrcrange="-30.25 30.25"/>
+        <inertial pos="-0.0601413 -7.00085e-06 0.121711" mass="2.93765" fullinertia="0.00509968 0.0127926 0.0109303 1.92122e-06 0.00178284 2.27828e-07"/>
+        <geom class="visual" mesh="turret_white" material="white"/><geom class="visual" mesh="turret_black" material="black"/><geom class="visual" mesh="turret_metal" material="metal"/>
+        <geom class="collision" type="mesh" mesh="hull_turret"/><geom class="collision" type="cylinder" size="0.055" fromto="-0.036 0 0.1325 0.0195 0 0.1325"/><geom class="collision" type="box" pos="-0.10395 0 0.1325" size="0.06955 0.0282 0.0282"/>
+        <body name="shoulder_hub" pos="-0.036 0 0.1325">
+          <joint name="joint2_shoulder" axis="1 0 0" range="-120 120" armature="0.11525" damping="2.5" frictionloss="0.96" actuatorfrcrange="-48.02 48.02"/>
+          <inertial pos="0.0979315 1.44435e-05 0.014821" mass="1.52802" fullinertia="0.0031117 0.0039384 0.00179161 9.91257e-07 -0.000272894 3.38533e-07"/>
+          <geom class="visual" mesh="shoulder_hub_white" material="white"/><geom class="visual" mesh="shoulder_hub_black" material="black"/><geom class="visual" mesh="shoulder_hub_metal" material="metal"/>
+        <geom class="collision" type="mesh" mesh="hull_shoulder_hub"/><geom class="collision" type="cylinder" size="0.043" fromto="0.111 0 0.048 0.111 0 0.0915"/><geom class="collision" type="box" pos="0.111 0 -0.00705" size="0.02115 0.02115 0.05705"/>
+          <body name="upper_arm" pos="0.111 0 0.048">
+            <joint name="joint3_upper_roll" axis="0 0 1" range="-165 165" armature="0.02641" damping="1.0" frictionloss="0.346" actuatorfrcrange="-17.29 17.29"/>
+            <inertial pos="0.0274874 3.79932e-05 0.174677" mass="1.74843" fullinertia="0.00740399 0.00997857 0.00368536 2.21595e-06 -0.00178416 2.01559e-06"/>
+            <geom class="visual" mesh="upper_arm_white" material="white"/><geom class="visual" mesh="upper_arm_black" material="black"/><geom class="visual" mesh="upper_arm_metal" material="metal"/>
+        <geom class="collision" type="mesh" mesh="hull_upper_arm"/><geom class="collision" type="cylinder" size="0.043" fromto="-0.0325 0 0.212 0.011 0 0.212"/><geom class="collision" type="box" pos="0.06605 0 0.212" size="0.05705 0.02115 0.02115"/>
+            <body name="elbow_hub" pos="0.011 0 0.212">
+              <joint name="joint4_elbow" axis="-1 0 0" range="-120 120" armature="0.02641" damping="1.0" frictionloss="0.346" actuatorfrcrange="-17.29 17.29"/>
+              <inertial pos="-0.0767719 -1.10417e-05 0.0138203" mass="0.902425" fullinertia="0.00108561 0.00134938 0.00058485 3.57224e-07 0.00010481 -1.50329e-07"/>
+              <geom class="visual" mesh="elbow_hub_white" material="white"/><geom class="visual" mesh="elbow_hub_black" material="black"/><geom class="visual" mesh="elbow_hub_metal" material="metal"/>
+        <geom class="collision" type="mesh" mesh="hull_elbow_hub"/><geom class="collision" type="cylinder" size="0.032" fromto="-0.086 0 0.039 -0.086 0 0.079"/><geom class="collision" type="box" pos="-0.086 0 -0.001" size="0.0176 0.0176 0.042"/>
+              <body name="forearm" pos="-0.086 0 0.039">
+                <joint name="joint5_fore_roll" axis="0 0 1" range="-160 160" armature="0.00281" damping="0.25" frictionloss="0.098" actuatorfrcrange="-4.9 4.9"/>
+                <inertial pos="0.0306515 -8.0939e-05 0.154503" mass="0.960816" fullinertia="0.00225016 0.00320449 0.00126012 -2.28148e-06 -0.000651145 -2.66606e-06"/>
+                <geom class="visual" mesh="forearm_white" material="white"/><geom class="visual" mesh="forearm_black" material="black"/><geom class="visual" mesh="forearm_metal" material="metal"/>
+        <geom class="collision" type="mesh" mesh="hull_forearm"/><geom class="collision" type="cylinder" size="0.032" fromto="-0.022 0 0.178 0.018 0 0.178"/><geom class="collision" type="box" pos="0.058 0 0.178" size="0.042 0.0176 0.0176"/>
+                <body name="wrist_hub" pos="0.018 0 0.178">
+                  <joint name="joint6_wrist" axis="-1 0 0" range="-120 120" armature="0.00281" damping="0.25" frictionloss="0.098" actuatorfrcrange="-4.9 4.9"/>
+                  <inertial pos="-0.0699494 1.26005e-05 0.0255277" mass="0.500416" fullinertia="0.000372035 0.000467073 0.000276031 2.61495e-07 7.21506e-05 2.64026e-07"/>
+                  <geom class="visual" mesh="wrist_hub_black" material="black"/><geom class="visual" mesh="wrist_hub_metal" material="metal"/>
+        <geom class="collision" type="mesh" mesh="hull_hand_hub"/><geom class="collision" type="cylinder" size="0.032" fromto="-0.076 0 0.03 -0.076 0 0.07"/><geom class="collision" type="box" pos="-0.076 0 0.0138" size="0.0176 0.0176 0.0182"/>
+                  <body name="tool" pos="-0.076 0 0.03">
+                    <joint name="joint7_tool_roll" axis="0 0 1" range="-160 160" armature="0.00125" damping="0.1" frictionloss="0.044" actuatorfrcrange="-2.2 2.2"/>
+                    <geom class="visual" mesh="flange_black" material="black"/><geom class="visual" mesh="flange_metal" material="metal"/><geom class="collision" type="mesh" mesh="hull_flange" mass="0.0450"/><site name="tool_flange" pos="0 0 0.041" quat="0 0 0 1" class="mark"/>
+                    <body name="palm" pos="0 0 0.041" quat="0 0 0 1"><geom class="visual" mesh="palm_white" material="white"/><geom class="visual" mesh="palm_black" material="black"/><geom class="visual" mesh="palm_rubber" material="rubber"/><geom class="visual" mesh="palm_metal" material="metal"/><geom class="collision" type="mesh" mesh="hull_palm" mass="0.7645" friction="0.9 0.01 0.0002"/>
+                      <site name="grip_center" pos="0 -0.050 0.135" class="mark"/><body name="index_1" pos="0.031500 0.000000 0.154100"><joint name="index_side" axis="0.000000 1.000000 0.000000" range="-12 12" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="index_1_black" material="black"/><geom class="visual" mesh="index_1_metal" material="metal"/><geom class="finger" mesh="hull_index_1" mass="0.00382"/><body name="index_2" pos="0.000000 0.000000 0.017000"><joint name="index_mcp" axis="1.000000 0.000000 -0.000000" range="-10 90" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="index_2_white" material="white"/><geom class="visual" mesh="index_2_black" material="black"/><geom class="visual" mesh="index_2_rubber" material="rubber"/><geom class="visual" mesh="index_2_metal" material="metal"/><geom class="finger" mesh="hull_index_2" mass="0.00956"/><body name="index_3" pos="0.000000 0.000000 0.042000"><joint name="index_pip" axis="1.000000 0.000000 -0.000000" range="0 95" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="index_3_white" material="white"/><geom class="visual" mesh="index_3_black" material="black"/><geom class="visual" mesh="index_3_metal" material="metal"/><geom class="finger" mesh="hull_index_3" mass="0.00576"/><body name="index_4" pos="-0.000000 0.000000 0.026000"><joint name="index_dip" axis="1.000000 -0.000000 -0.000000" range="0 66.5" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="index_4_rubber" material="rubber"/><geom class="finger" mesh="hull_index_4" mass="0.00422"/></body></body></body></body><body name="middle_1" pos="0.010500 0.000000 0.158100"><joint name="middle_side" axis="0.000000 1.000000 0.000000" range="-12 12" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="middle_1_black" material="black"/><geom class="visual" mesh="middle_1_metal" material="metal"/><geom class="finger" mesh="hull_middle_1" mass="0.00382"/><body name="middle_2" pos="0.000000 0.000000 0.017000"><joint name="middle_mcp" axis="1.000000 0.000000 -0.000000" range="-10 90" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="middle_2_white" material="white"/><geom class="visual" mesh="middle_2_black" material="black"/><geom class="visual" mesh="middle_2_rubber" material="rubber"/><geom class="visual" mesh="middle_2_metal" material="metal"/><geom class="finger" mesh="hull_middle_2" mass="0.01021"/><body name="middle_3" pos="0.000000 0.000000 0.045000"><joint name="middle_pip" axis="1.000000 -0.000000 0.000000" range="0 95" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="middle_3_white" material="white"/><geom class="visual" mesh="middle_3_black" material="black"/><geom class="visual" mesh="middle_3_metal" material="metal"/><geom class="finger" mesh="hull_middle_3" mass="0.00617"/><body name="middle_4" pos="0.000000 0.000000 0.028000"><joint name="middle_dip" axis="1.000000 -0.000000 -0.000000" range="0 66.5" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="middle_4_rubber" material="rubber"/><geom class="finger" mesh="hull_middle_4" mass="0.00443"/></body></body></body></body><body name="ring_1" pos="-0.010500 0.000000 0.154100"><joint name="ring_side" axis="0.000000 1.000000 0.000000" range="-12 12" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="ring_1_black" material="black"/><geom class="visual" mesh="ring_1_metal" material="metal"/><geom class="finger" mesh="hull_ring_1" mass="0.00382"/><body name="ring_2" pos="0.000000 0.000000 0.017000"><joint name="ring_mcp" axis="1.000000 0.000000 0.000000" range="-10 90" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="ring_2_white" material="white"/><geom class="visual" mesh="ring_2_black" material="black"/><geom class="visual" mesh="ring_2_rubber" material="rubber"/><geom class="visual" mesh="ring_2_metal" material="metal"/><geom class="finger" mesh="hull_ring_2" mass="0.00956"/><body name="ring_3" pos="-0.000000 0.000000 0.042000"><joint name="ring_pip" axis="1.000000 0.000000 0.000000" range="0 95" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="ring_3_white" material="white"/><geom class="visual" mesh="ring_3_black" material="black"/><geom class="visual" mesh="ring_3_metal" material="metal"/><geom class="finger" mesh="hull_ring_3" mass="0.00576"/><body name="ring_4" pos="-0.000000 0.000000 0.026000"><joint name="ring_dip" axis="1.000000 -0.000000 -0.000000" range="0 66.5" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="ring_4_rubber" material="rubber"/><geom class="finger" mesh="hull_ring_4" mass="0.00422"/></body></body></body></body><body name="little_1" pos="-0.031500 0.000000 0.150100"><joint name="little_side" axis="0.000000 1.000000 0.000000" range="-12 12" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="little_1_black" material="black"/><geom class="visual" mesh="little_1_metal" material="metal"/><geom class="finger" mesh="hull_little_1" mass="0.00382"/><body name="little_2" pos="-0.000000 0.000000 0.017000"><joint name="little_mcp" axis="1.000000 0.000000 0.000000" range="-10 90" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="little_2_white" material="white"/><geom class="visual" mesh="little_2_black" material="black"/><geom class="visual" mesh="little_2_rubber" material="rubber"/><geom class="visual" mesh="little_2_metal" material="metal"/><geom class="finger" mesh="hull_little_2" mass="0.00783"/><body name="little_3" pos="-0.000000 0.000000 0.034000"><joint name="little_pip" axis="1.000000 0.000000 -0.000000" range="0 95" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="little_3_white" material="white"/><geom class="visual" mesh="little_3_black" material="black"/><geom class="visual" mesh="little_3_metal" material="metal"/><geom class="finger" mesh="hull_little_3" mass="0.00496"/><body name="little_4" pos="-0.000000 0.000000 0.022000"><joint name="little_dip" axis="1.000000 0.000000 0.000000" range="0 66.5" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="little_4_rubber" material="rubber"/><geom class="finger" mesh="hull_little_4" mass="0.00378"/></body></body></body></body><body name="thumb_1" pos="0.032000 -0.012000 0.104100"><joint name="thumb_side" axis="0.500000 0.000000 -0.866025" range="-10 110" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="thumb_1_black" material="black"/><geom class="visual" mesh="thumb_1_metal" material="metal"/><geom class="finger" mesh="hull_thumb_1" mass="0.00382"/><body name="thumb_2" pos="0.014722 0.000000 0.008500"><joint name="thumb_base" axis="0.000000 -1.000000 0.000000" range="-10 70" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="thumb_2_white" material="white"/><geom class="visual" mesh="thumb_2_black" material="black"/><geom class="visual" mesh="thumb_2_rubber" material="rubber"/><geom class="visual" mesh="thumb_2_metal" material="metal"/><geom class="finger" mesh="hull_thumb_2" mass="0.00957"/><body name="thumb_3" pos="0.038105 0.000000 0.022000"><joint name="thumb_mcp" axis="0.000000 -1.000000 0.000000" range="0 70" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="thumb_3_white" material="white"/><geom class="visual" mesh="thumb_3_black" material="black"/><geom class="visual" mesh="thumb_3_rubber" material="rubber"/><geom class="visual" mesh="thumb_3_metal" material="metal"/><geom class="finger" mesh="hull_thumb_3" mass="0.00708"/><body name="thumb_4" pos="0.027713 0.000000 0.016000"><joint name="thumb_ip" axis="0.000000 -1.000000 0.000000" range="0 80" armature="0.0004" damping="0.02" frictionloss="0.004"/><geom class="visual" mesh="thumb_4_rubber" material="rubber"/><geom class="finger" mesh="hull_thumb_4" mass="0.00443"/></body></body></body></body></body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base" body2="turret"/>
+  </contact>
+  <equality><joint name="index_gear" joint1="index_dip" joint2="index_pip" polycoef="0 .7 0 0 0" solref="0.004 1"/><joint name="middle_gear" joint1="middle_dip" joint2="middle_pip" polycoef="0 .7 0 0 0" solref="0.004 1"/><joint name="ring_gear" joint1="ring_dip" joint2="ring_pip" polycoef="0 .7 0 0 0" solref="0.004 1"/><joint name="little_gear" joint1="little_dip" joint2="little_pip" polycoef="0 .7 0 0 0" solref="0.004 1"/></equality>
+  
+  <actuator>
+    <position name="joint1" joint="joint1_base" kp="5000" dampratio="1" ctrlrange="-2.87979 2.87979" forcerange="-30.25 30.25"/>
+    <position name="joint2" joint="joint2_shoulder" kp="9000" dampratio="1" ctrlrange="-2.09440 2.09440" forcerange="-48.02 48.02"/>
+    <position name="joint3" joint="joint3_upper_roll" kp="3500" dampratio="1" ctrlrange="-2.87979 2.87979" forcerange="-17.29 17.29"/>
+    <position name="joint4" joint="joint4_elbow" kp="3500" dampratio="1" ctrlrange="-2.09440 2.09440" forcerange="-17.29 17.29"/>
+    <position name="joint5" joint="joint5_fore_roll" kp="1000" dampratio="1" ctrlrange="-2.79253 2.79253" forcerange="-4.9 4.9"/>
+    <position name="joint6" joint="joint6_wrist" kp="1000" dampratio="1" ctrlrange="-2.09440 2.09440" forcerange="-4.9 4.9"/>
+    <position name="joint7" joint="joint7_tool_roll" kp="400" dampratio="1" ctrlrange="-2.79253 2.79253" forcerange="-2.2 2.2"/>
+    <position name="index_side" joint="index_side" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="index_mcp" joint="index_mcp" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="index_pip" joint="index_pip" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="middle_side" joint="middle_side" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="middle_mcp" joint="middle_mcp" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="middle_pip" joint="middle_pip" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="ring_side" joint="ring_side" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="ring_mcp" joint="ring_mcp" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="ring_pip" joint="ring_pip" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="little_side" joint="little_side" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="little_mcp" joint="little_mcp" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="little_pip" joint="little_pip" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="thumb_side" joint="thumb_side" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="thumb_base" joint="thumb_base" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="thumb_mcp" joint="thumb_mcp" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    <position name="thumb_ip" joint="thumb_ip" kp="3" kv="0.06" forcerange="-0.3 0.3"/>
+    
+  </actuator>
+  <sensor>
+    <jointpos name="pos_joint1" joint="joint1_base"/><jointvel name="vel_joint1" joint="joint1_base"/><jointactuatorfrc name="torque_joint1" joint="joint1_base"/>
+    <jointpos name="pos_joint2" joint="joint2_shoulder"/><jointvel name="vel_joint2" joint="joint2_shoulder"/><jointactuatorfrc name="torque_joint2" joint="joint2_shoulder"/>
+    <jointpos name="pos_joint3" joint="joint3_upper_roll"/><jointvel name="vel_joint3" joint="joint3_upper_roll"/><jointactuatorfrc name="torque_joint3" joint="joint3_upper_roll"/>
+    <jointpos name="pos_joint4" joint="joint4_elbow"/><jointvel name="vel_joint4" joint="joint4_elbow"/><jointactuatorfrc name="torque_joint4" joint="joint4_elbow"/>
+    <jointpos name="pos_joint5" joint="joint5_fore_roll"/><jointvel name="vel_joint5" joint="joint5_fore_roll"/><jointactuatorfrc name="torque_joint5" joint="joint5_fore_roll"/>
+    <jointpos name="pos_joint6" joint="joint6_wrist"/><jointvel name="vel_joint6" joint="joint6_wrist"/><jointactuatorfrc name="torque_joint6" joint="joint6_wrist"/>
+    <jointpos name="pos_joint7" joint="joint7_tool_roll"/><jointvel name="vel_joint7" joint="joint7_tool_roll"/><jointactuatorfrc name="torque_joint7" joint="joint7_tool_roll"/>
+    
+    <force name="flange_force" site="tool_flange"/><torque name="flange_torque" site="tool_flange"/>
+  </sensor>
+</mujoco>

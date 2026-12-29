@@ -1,0 +1,92 @@
+<mujoco>
+  <!-- The arm without its shapes. plan_grasp.py gives this to kinfast, which only needs the joints. -->
+  <compiler angle="degree" autolimits="true" />
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="4" />
+  <statistic center="0 -0.15 0.3" extent="0.9" />
+  <visual>
+    <global offwidth="1920" offheight="1080" />
+  </visual>
+  <default>
+    <default class="arm">
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" />
+      </default>
+      <default class="collision">
+        <geom group="3" contype="1" conaffinity="1" friction="0.4 0.005 0.0001" rgba="0.3 0.6 1 0.35" />
+      </default>
+      <default class="rigid_finger">
+        <geom group="3" contype="2" conaffinity="1" condim="4" friction="0.6 0.01 0.0002" rgba="1 0.6 0.2 0.5" />
+      </default>
+      <default class="soft_foot">
+        <geom group="3" contype="2" conaffinity="1" friction="0.6 0.01 0.0002" rgba="1 0.4 0.2 0.5" />
+      </default>
+      <default class="soft_pad">
+        <geom group="3" contype="2" conaffinity="1" condim="4" friction="0.6 0.01 0.0002" solref="0.008 1" solimp="0.9 0.95 0.001" rgba="1 0.4 0.2 0.5" />
+      </default>
+      <default class="soft_joint">
+        <joint axis="0 1 0" range="-50 50" armature="2e-5" damping="1e-4" />
+      </default>
+      <default class="mark">
+        <site size="0.004" rgba="0.1 0.9 0.3 1" group="4" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="black" rgba="0.11 0.113 0.125 1" specular="0.35" shininess="0.4" />
+    <material name="red" rgba="0.77 0.086 0.11 1" specular="0.35" shininess="0.4" />
+    <material name="metal" rgba="0.55 0.58 0.6 1" specular="0.8" shininess="0.7" />
+  </asset>
+  <worldbody>
+    <body name="base" pos="0 0 0" childclass="arm">
+      <inertial pos="-7.5161e-06 5.76122e-05 0.0789566" mass="1.93079" fullinertia="0.00450833 0.00454692 0.00345694 6.82014e-09 1.24215e-06 -7.66041e-07" />
+      <geom class="collision" type="cylinder" size="0.105 0.008" pos="0 0 0.008" />
+      <geom class="collision" type="cylinder" size="0.075 0.037" pos="0 0 0.053" />
+      <geom class="collision" type="cylinder" size="0.055" fromto="0 0 0.09 0 0 0.1455" />
+      <body name="turret" pos="0 0 0.09">
+        <joint name="joint1_base" axis="0 0 1" range="-165 165" armature="0.07203" damping="1.5" frictionloss="0.605" actuatorfrcrange="-30.25 30.25" />
+        <inertial pos="-0.0601413 -7.00085e-06 0.121711" mass="2.93765" fullinertia="0.00509968 0.0127926 0.0109303 1.92122e-06 0.00178284 2.27828e-07" />
+        <geom class="collision" type="cylinder" size="0.055" fromto="-0.036 0 0.1325 0.0195 0 0.1325" />
+        <geom class="collision" type="box" pos="-0.10395 0 0.1325" size="0.06955 0.0282 0.0282" />
+        <body name="shoulder_hub" pos="-0.036 0 0.1325">
+          <joint name="joint2_shoulder" axis="1 0 0" range="-120 120" armature="0.11525" damping="2.5" frictionloss="0.96" actuatorfrcrange="-48.02 48.02" />
+          <inertial pos="0.0979315 1.44435e-05 0.014821" mass="1.52802" fullinertia="0.0031117 0.0039384 0.00179161 9.91257e-07 -0.000272894 3.38533e-07" />
+          <geom class="collision" type="cylinder" size="0.043" fromto="0.111 0 0.048 0.111 0 0.0915" />
+          <geom class="collision" type="box" pos="0.111 0 -0.00705" size="0.02115 0.02115 0.05705" />
+          <body name="upper_arm" pos="0.111 0 0.048">
+            <joint name="joint3_upper_roll" axis="0 0 1" range="-165 165" armature="0.02641" damping="1.0" frictionloss="0.346" actuatorfrcrange="-17.29 17.29" />
+            <inertial pos="0.0274874 3.79932e-05 0.174677" mass="1.74843" fullinertia="0.00740399 0.00997857 0.00368536 2.21595e-06 -0.00178416 2.01559e-06" />
+            <geom class="collision" type="cylinder" size="0.043" fromto="-0.0325 0 0.212 0.011 0 0.212" />
+            <geom class="collision" type="box" pos="0.06605 0 0.212" size="0.05705 0.02115 0.02115" />
+            <body name="elbow_hub" pos="0.011 0 0.212">
+              <joint name="joint4_elbow" axis="-1 0 0" range="-120 120" armature="0.02641" damping="1.0" frictionloss="0.346" actuatorfrcrange="-17.29 17.29" />
+              <inertial pos="-0.0767719 -1.10417e-05 0.0138203" mass="0.902425" fullinertia="0.00108561 0.00134938 0.00058485 3.57224e-07 0.00010481 -1.50329e-07" />
+              <geom class="collision" type="cylinder" size="0.032" fromto="-0.086 0 0.039 -0.086 0 0.079" />
+              <geom class="collision" type="box" pos="-0.086 0 -0.001" size="0.0176 0.0176 0.042" />
+              <body name="forearm" pos="-0.086 0 0.039">
+                <joint name="joint5_fore_roll" axis="0 0 1" range="-160 160" armature="0.00281" damping="0.25" frictionloss="0.098" actuatorfrcrange="-4.9 4.9" />
+                <inertial pos="0.0306515 -8.0939e-05 0.154503" mass="0.960816" fullinertia="0.00225016 0.00320449 0.00126012 -2.28148e-06 -0.000651145 -2.66606e-06" />
+                <geom class="collision" type="cylinder" size="0.032" fromto="-0.022 0 0.178 0.018 0 0.178" />
+                <geom class="collision" type="box" pos="0.058 0 0.178" size="0.042 0.0176 0.0176" />
+                <body name="wrist_hub" pos="0.018 0 0.178">
+                  <joint name="joint6_wrist" axis="-1 0 0" range="-120 120" armature="0.00281" damping="0.25" frictionloss="0.098" actuatorfrcrange="-4.9 4.9" />
+                  <inertial pos="-0.0699494 1.26005e-05 0.0255277" mass="0.500416" fullinertia="0.000372035 0.000467073 0.000276031 2.61495e-07 7.21506e-05 2.64026e-07" />
+                  <geom class="collision" type="cylinder" size="0.032" fromto="-0.076 0 0.03 -0.076 0 0.07" />
+                  <geom class="collision" type="box" pos="-0.076 0 0.0138" size="0.0176 0.0176 0.0182" />
+                  <body name="tool" pos="-0.076 0 0.03">
+                    <joint name="joint7_tool_roll" axis="0 0 1" range="-160 160" armature="0.00125" damping="0.1" frictionloss="0.044" actuatorfrcrange="-2.2 2.2" />
+                    <inertial pos="-0.00841417 -0.000442695 0.0632893" mass="0.343659" fullinertia="0.000167568 0.000353027 0.000288069 -4.9544e-06 -3.31488e-06 -3.41223e-07" />
+                    <geom class="collision" type="box" pos="0 0 0.0853" size="0.051 0.025 0.0083" />
+                    <geom class="collision" type="box" pos="-0.02515 0 0.0633037" size="0.04015 0.016 0.0136963" />
+                    <site name="tool_flange" pos="0 0 0.041" quat="0 0 0 1" class="mark" />
+                    <site name="tool_center" pos="0 0 0.1245" quat="0 0 0 1" class="mark" />
+                    <camera name="wrist" pos="0 0.09 0.06" xyaxes="1 0 0 0 0.35 -1" fovy="60" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
