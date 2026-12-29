@@ -322,6 +322,7 @@ def area_histogram_with_error(ax, areas, areas_min, areas_max, color, title):
 
     err_lo = [abs(c - lo) for c, lo in zip(areas, areas_min)]
     err_hi = [abs(hi - c) for c, hi in zip(areas, areas_max)]
+    mean_val    = np.mean(areas)
     mean_err_lo = np.mean(err_lo)
     mean_err_hi = np.mean(err_hi)
 
@@ -380,7 +381,7 @@ def plot_histograms(results1, results2):
     )
 
     plt.tight_layout()
-    out = r"C:\Users\vihan\OneDrive\Desktop\pollen_histograms.png"
+    out = str(Path(OUTPUT_DIR_1).parent / "pollen_histograms.png")
     plt.savefig(out, dpi=150)
     plt.show()
     print(f"Saved: {out}")
