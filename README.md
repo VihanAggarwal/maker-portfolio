@@ -30,4 +30,3 @@ These are separate test scripts, not one program that pollinates a flower from s
 ## Notes
 
 - `best.pt` was trained with [Ultralytics](https://github.com/ultralytics/ultralytics), and its file is marked AGPL-3.0.
-- This README was drafted with Claude.
