@@ -1,21 +1,22 @@
+# Moves the 8 tendon motors as 4 opposing pairs, through Klipper's socket on the Raspberry Pi.
 import socket
 import json
 import time
 import math
+import random
 
 print("=== ANTAGONISTIC PAIR CONTROL (4 PAIRS / 8 TENDONS) ===")
 
 SOCKET_PATH = "/home/pi/printer_data/comms/klippy.sock"
 
-# 4 antagonistic pairs — adjust tendon names to match your Klipper config
+# opposing tendons, named as in printer.cfg
 PAIR_MAP = {
-    1: ("tendon1", "tendon2"),   # e.g. left/right bend, segment 1
-    2: ("tendon3", "tendon4"),   # e.g. up/down bend, segment 1
-    3: ("tendon5", "tendon6"),   # e.g. left/right bend, segment 2
-    4: ("tendon7", "tendon8"),   # e.g. up/down bend, segment 2
+    1: ("tendon1", "tendon2"),   # left/right bend, segment 1
+    2: ("tendon3", "tendon4"),   # up/down bend, segment 1
+    3: ("tendon5", "tendon6"),   # left/right bend, segment 2
+    4: ("tendon7", "tendon8"),   # up/down bend, segment 2
 }
 
-# ---------- SOCKET ----------
 def send_script(script_text):
     s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     s.connect(SOCKET_PATH)
@@ -27,7 +28,6 @@ def send_script(script_text):
     s.send((json.dumps(message) + "\x03").encode())
     s.close()
 
-# ---------- ENABLE / DISABLE ----------
 def enable_all():
     lines = []
     for t1, t2 in PAIR_MAP.values():
@@ -44,7 +44,6 @@ def disable_all():
     send_script("\n".join(lines))
     print("All 8 steppers disabled.")
 
-# ---------- CORE MOVE ----------
 def move_pair(pair_number, position, speed=20, sync=True):
     """
     Antagonistic move: one tendon pulls, its partner releases equally.
@@ -82,7 +81,6 @@ def home_all(speed=10):
         home_pair(pair, speed)
     print("All pairs homed.")
 
-# ---------- COORDINATED MOVES ----------
 def move_segment(seg, x_pos, y_pos, speed=20):
     """
     Move one continuum segment in 2D.
@@ -128,7 +126,6 @@ def move_all(x1, y1, x2, y2, speed=20):
         lines.append(f"MANUAL_STEPPER STEPPER={t2} MOVE={-pos} SPEED={speed} SYNC={sync}")
     send_script("\n".join(lines))
 
-# ---------- MOTION DEMOS ----------
 def sweep_all_pairs(amplitude=10, speed=15, delay=0.5):
     """Sweep each pair individually through its range."""
     print("Sweeping all 4 pairs...")
@@ -178,18 +175,57 @@ def wave_motion(amplitude=10, cycles=2, steps_per_cycle=20, speed=20):
         move_all(x1, y1, x2, y2, speed=speed)
         time.sleep(0.05)
 
-# ---------- ML TRACKING HOOK ----------
-def ml_track(error_x, error_y, gain=0.15, speed=20):
-    """
-    Drop-in for your YOLO tracking script.
-    Drives both segments toward detected target.
-    Seg1 gets full correction, seg2 gets half (follower).
-    """
-    pos_x = round(error_x * gain, 2)
-    pos_y = round(error_y * gain, 2)
-    move_all(pos_x, pos_y, pos_x * 0.5, pos_y * 0.5, speed=speed)
+DIRECTIONS = {
+    "left":  (-1,  0),
+    "right": ( 1,  0),
+    "up":    ( 0,  1),
+    "down":  ( 0, -1),
+}
 
-# ---------- MAIN ----------
+def random_sample(
+    n=10,
+    seg=1,
+    min_dist=1.0,
+    max_dist=5.0,
+    speed=10,
+    delay=0.5,
+    return_home=True,
+    both_segments=False,
+):
+    """
+    Randomly sample n small movements in cardinal directions.
+    """
+    print(f"\nRandom sampling: {n} moves, dist=[{min_dist},{max_dist}]mm")
+    for i in range(n):
+        if both_segments:
+            # Independent random direction + distance for each segment
+            dir1 = random.choice(list(DIRECTIONS.keys()))
+            dir2 = random.choice(list(DIRECTIONS.keys()))
+            d1   = round(random.uniform(min_dist, max_dist), 2)
+            d2   = round(random.uniform(min_dist, max_dist), 2)
+            x1   = round(DIRECTIONS[dir1][0] * d1, 2)
+            y1   = round(DIRECTIONS[dir1][1] * d1, 2)
+            x2   = round(DIRECTIONS[dir2][0] * d2, 2)
+            y2   = round(DIRECTIONS[dir2][1] * d2, 2)
+            print(f"  [{i+1}/{n}] seg1={dir1}({d1}mm)  seg2={dir2}({d2}mm)")
+            move_all(x1, y1, x2, y2, speed=speed)
+        else:
+            direction = random.choice(list(DIRECTIONS.keys()))
+            dist      = round(random.uniform(min_dist, max_dist), 2)
+            dx, dy    = DIRECTIONS[direction]
+            x = round(dx * dist, 2)
+            y = round(dy * dist, 2)
+            print(f"  [{i+1}/{n}] seg{seg}: {direction} {dist}mm")
+            move_segment(seg, x, y, speed=speed)
+
+        time.sleep(delay)
+
+        if return_home:
+            home_all(speed=speed)
+            time.sleep(0.2)
+
+    print("Random sampling complete.")
+
 if __name__ == "__main__":
     enable_all()
     time.sleep(0.5)
@@ -216,6 +252,14 @@ if __name__ == "__main__":
     print("\n--- Test 5: Wave motion along arm ---")
     wave_motion(amplitude=10, cycles=2, speed=20)
     home_all()
+    time.sleep(1)
+
+    print("\n--- Test 6: Random nudges on segment 1 ---")
+    random_sample(n=8, seg=1, min_dist=1.0, max_dist=4.0, speed=10, delay=0.5)
+    time.sleep(1)
+
+    print("\n--- Test 7: Random nudges on both segments independently ---")
+    random_sample(n=8, min_dist=1.0, max_dist=4.0, speed=10, delay=0.5, both_segments=True)
     time.sleep(1)
 
     print("\nAll done. Disabling steppers.")

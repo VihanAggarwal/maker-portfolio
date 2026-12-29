@@ -1,18 +1,13 @@
+# Tries out vibration patterns on the brush motor.
 import time
 import board
 import busio
 import adafruit_drv2605
 
-# Initialize I2C
 i2c = busio.I2C(board.SCL, board.SDA)
 
-# Initialize DRV2605 haptic driver
 drv = adafruit_drv2605.DRV2605(i2c)
 
-
-# -------------------------
-# VIBRATION FUNCTIONS
-# -------------------------
 
 def vibrate_soft():
     drv.sequence[0] = adafruit_drv2605.Effect(1)
@@ -39,10 +34,6 @@ def vibrate_buzz_pollination():
 def stop_vibration():
     drv.stop()
 
-
-# -------------------------
-# TEST LOOP
-# -------------------------
 
 while True:
 

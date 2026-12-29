@@ -1,76 +1,71 @@
-# Soft pollination arm
+# Soft arm
 
-A two-segment soft arm. Eight motors pull tendons to bend it, a camera at the tip looks for the flower, and a
-vibrating brush moves the pollen. It was tested on plastic flowers, with lycopodium powder standing in for pollen.
+Eight motors pull on tendons to bend the arm. A camera at the tip finds the flower and a vibrating brush
+moves the pollen. All testing was on plastic flowers, with lycopodium powder as the pollen.
 
-## What each folder does
+These are the scripts I used to run and test each part. They were never joined into one program that
+pollinates a flower by itself.
 
-| Folder | File | What it does | Runs on |
-|---|---|---|---|
-| `motors/` | `antagonistic_pairs.py` | Drives the 8 tendon motors as 4 opposing pairs: one tendon pulls while its partner lets out | The arm's Raspberry Pi |
-| | `antagonistic_pairs_1.py` | The same script plus small random test moves | The arm's Raspberry Pi |
-| `vision/` | `camera_stream.py` | Finds the center of the flower's pistil and streams the video to a browser | Any computer with a camera |
-| | `best.pt` | The trained detector: YOLO26n segmentation, one class (`pistil`), March 2026 | |
-| `sensors/` | `haptic_test.py` | Plays vibration patterns on the brush motor (DRV2605 driver) | The arm's Raspberry Pi |
-| | `tof_sensor.py` | Prints the distance to the nearest object (VL53L1X sensor) | The arm's Raspberry Pi |
-| `pollen_counter/` | `pollen_ML.py` | Measures how much of a piece of tape is covered in powder | Any computer |
-| `simulation/` | `soft_arm_sim.py` | Model of the arm's two bending segments | Any computer |
-| `disk_stress/` | `disk_stress.py` | Stress in one printed disk under a tendon's pull | Any computer |
+## On the Raspberry Pi
 
-## Flower detector
+- `motors/antagonistic_pairs.py` moves the motors in pairs, so one tendon pulls while the opposite one lets out. It needs Klipper, with steppers named `tendon1` to `tendon8`.
+- `sensors/haptic_test.py` runs the brush motor (DRV2605 driver).
+- `sensors/tof_sensor.py` reads the distance sensor (VL53L1X).
+
+## Finding the flower
 
 ```bash
 pip install ultralytics flask opencv-python numpy
 cd vision
-python camera_stream.py                # then open port 5000 on that machine in a browser
+python camera_stream.py
 ```
 
-## Pollen counter
+Then open port 5000 in a browser. It marks the middle of the pistil and the middle of the picture. It doesn't
+move the arm, and the code that centers the wrist isn't in this repo.
 
-It evens out the lighting (CLAHE), finds the tape (Otsu thresholding), then counts yellow pixels (HSV color range).
+`best.pt` is a YOLO26n segmentation model trained on 652 strawberry flower photos from
+[this Roboflow dataset](https://universe.roboflow.com/strawberry-f1fu4/strawberry-2-cq4yz). It was trained with
+[Ultralytics](https://github.com/ultralytics/ultralytics), so the file is AGPL-3.0.
+
+## Measuring the pollen
+
+`pollen_counter/count_pollen.py` takes photos of tape and measures how much of each piece is covered in powder.
 
 ```bash
 pip install opencv-python numpy matplotlib pillow pillow-heif
 cd pollen_counter
-python pollen_ML.py                    # first change the photo folders at the top of the file
+python count_pollen.py          # reads the photos in deposition/ and collection/
+python count_pollen.py --tune   # sliders for picking the yellow range
 ```
 
 ## Simulation
 
 ```bash
-pip install numpy scipy matplotlib     # saving the videos also needs ffmpeg
+pip install numpy scipy matplotlib
 cd simulation
-python soft_arm_sim.py reach           # the arm visits five targets
-python soft_arm_sim.py steps           # one inverse kinematics solve, step by step
-python soft_arm_sim.py coupling        # what tendon coupling does to the shape
-python soft_arm_sim.py poses           # all 25 test poses against the real arm
-python check_sim.py                    # compares the model with the paper's numbers
+python soft_arm_sim.py reach    # or steps, coupling, poses
+python check_sim.py
 ```
 
-![The simulated arm visiting five targets](simulation/reach.gif)
+`reach`, `steps` and `coupling` save videos, so they also need ffmpeg.
 
-Each segment bends in a circular arc. The tendons of the second segment run through the first one, so
-bending the first also changes the second. Adding that to the model brings its error over the 25 measured
-poses from 109 mm down to 38 mm.
+![The simulated arm reaching five targets](simulation/reach.gif)
 
-![Predicted and measured tip positions for 25 poses](simulation/plot_25_poses.png)
+The model treats each half of the arm as part of a circle. The tendons for the top half run through the bottom
+half, so bending the bottom also moves the top. With that included, the average (RMS) error over 25 measured
+poses drops from 109 mm to 38 mm. The real arm hasn't been run from this model.
+
+![Predicted and measured tip positions](simulation/plot_25_poses.png)
 
 ## Disk stress
 
-```bash
-pip install numpy scipy matplotlib
-cd disk_stress
-python disk_stress.py                  # about a minute
-```
+`disk_stress/disk_stress.py` compares the first version of the arm's disk with version 4 when one tendon pulls
+with 74 N. Version 4 uses 7% less plastic, and the highest stress is 4.9 MPa in both. It assumes solid PLA,
+which a real print isn't.
 
-![Stress in the first disk and in v4](disk_stress/disk_stress.png)
+![Stress in the two disks](disk_stress/disk_stress.png)
 
-One tendon pulls with 74 N, the calculated limit of what a NEMA-23 can hold, while the center is held.
-The v4 disk uses 7% less plastic than the first one, and its highest stress is about the same (4.9 MPa in both).
-The model treats the print as solid PLA.
+## Credit
 
-## What this is not
-
-- These are separate test scripts, not one program that pollinates a flower from start to finish.
-- `camera_stream.py` finds the pistil but does not move the arm. The wrist-centering code is not in this repo.
-- The simulated arm is a model on a computer. The real arm has not run its inverse kinematics.
+The arm's design builds on the wire-driven arm in
+[Yeshmukhametov, Koganezawa and Yamamoto (2019)](https://doi.org/10.3390/robotics8030051).

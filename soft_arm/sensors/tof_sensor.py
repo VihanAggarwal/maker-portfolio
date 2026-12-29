@@ -1,40 +1,11 @@
-import VL53L1X
+# Prints the distance to whatever is in front of the sensor.
 import time
-
-# =============================
-# SENSOR SETUP
-# =============================
+import VL53L1X
 
 tof = VL53L1X.VL53L1X(i2c_bus=1, i2c_address=0x29)
-
 tof.open()
+tof.start_ranging(1)    # 1 = short range
 
-# start ranging (1 = short range, best for robotics)
-tof.start_ranging(1)
-
-# =============================
-# DISTANCE FUNCTION
-# =============================
-
-def get_distance_cm():
-
-    distance_mm = tof.get_distance()
-
-    distance_cm = distance_mm / 10
-
-    return distance_cm
-
-
-# =============================
-# TEST LOOP
-# =============================
-
-if __name__ == "__main__":
-
-    while True:
-
-        d = get_distance_cm()
-
-        print(f"Distance: {d:.2f} cm")
-
-        time.sleep(0.1)
+while True:
+    print(f"Distance: {tof.get_distance() / 10:.2f} cm")
+    time.sleep(0.1)
