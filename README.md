@@ -1,76 +1,37 @@
-# Pollination arm code
+# Maker portfolio
 
-Scripts for a two-segment, tendon-driven soft arm with a camera and a vibrating brush at the tip.
-Tested on plastic flowers, with lycopodium powder standing in for pollen.
+The code behind my 2026-27 MIT Maker Portfolio. Each folder is one project and has its own README.
 
-| File | What it does | Needs |
-|---|---|---|
-| `camera_stream.py` | Runs the trained YOLO segmentation model on the camera, marks the center of the detected pistil and the center of the frame, and streams the video to a browser | Camera, `best.pt` |
-| `best.pt` | YOLO26n segmentation weights with one class, `pistil`, trained March 2026 | |
-| `antagonistic_pairs.py` | Drives 8 tendon motors as 4 opposing pairs through Klipper: one tendon pulls while its partner lets out | Raspberry Pi, Klipper with steppers named `tendon1` to `tendon8` |
-| `antagonistic_pairs_1.py` | The same script plus small random test moves | Same as above |
-| `haptic_test.py` | Plays vibration patterns on the brush motor | DRV2605 driver over I2C |
-| `tof_sensor.py` | Prints the distance to the nearest object | VL53L1X sensor over I2C |
-| `pollen_ML.py` | Measures how much of a tape swatch is covered in powder, using CLAHE, Otsu thresholding and an HSV color range | Folders of swatch photos; change the paths in the file |
-| `simulation/` | Model of the two bending segments, with inverse kinematics | Any computer |
-| `disk_stress/` | Stress in one printed disk under a tendon's pull | Any computer |
-| `arm_hand_sim/` | A separate project: a 7-joint arm and hand in MuJoCo | Any computer |
+![The soft arm in December 2025, on March 7, 2026, and on March 16, 2026](images/soft_arm_build.jpg)
 
-## Running
+| Folder | Project | Built? | Start with |
+|---|---|---|---|
+| [`soft_arm/`](soft_arm/) | A tendon-driven soft arm with a camera and a vibrating brush, for pollinating flowers | Yes, tested on plastic flowers | [How the code is organized](soft_arm/README.md) |
+| [`kinfast/`](https://github.com/VihanAggarwal/kinfast) | A PyTorch library that solves robot arm poses in large batches | Yes, it runs | [Try it in a browser](https://colab.research.google.com/github/VihanAggarwal/kinfast/blob/main/examples/kinfast_quickstart.ipynb) |
+| [`arm_hand_sim/`](arm_hand_sim/) | A 7-joint arm and hand picking up a can | No, simulation only | [How to run it](arm_hand_sim/README.md) |
 
-```bash
-pip install ultralytics flask opencv-python numpy matplotlib pillow pillow-heif
-python camera_stream.py   # then open port 5000 on that machine in a browser
-```
+The pipe robot and the FTC robot in the portfolio are team hardware projects, so they have no code here.
 
-The motor, vibration and distance scripts only run on the arm's Raspberry Pi with the hardware connected.
+## See something run
 
-## Simulation
+| | |
+|---|---|
+| ![The simulated soft arm visiting five targets](soft_arm/simulation/reach.gif) | ![The simulated arm and hand picking up a can](arm_hand_sim/grasp.gif) |
+| **Soft arm simulation.** `cd soft_arm/simulation`, then `python soft_arm_sim.py reach` | **Arm and hand simulation.** `cd arm_hand_sim`, then `python grasp.py` |
+
+Both run on an ordinary computer. Each folder's README lists what to install.
+
+## Download
+
+`kinfast` is a link to its own repo, so get it at the same time with:
 
 ```bash
-pip install numpy scipy matplotlib     # saving the videos also needs ffmpeg
-cd simulation
-python soft_arm_sim.py reach           # the arm visits five targets
-python soft_arm_sim.py steps           # one inverse kinematics solve, step by step
-python soft_arm_sim.py coupling        # what tendon coupling does to the shape
-python soft_arm_sim.py poses           # all 25 test poses against the real arm
-python check_sim.py                    # compares the model with the paper's numbers
+git clone --recurse-submodules https://github.com/VihanAggarwal/maker-portfolio
 ```
 
-![The simulated arm visiting five targets](simulation/reach.gif)
+## Outside software
 
-Each segment bends in a circular arc. The tendons of the second segment run through the first one, so
-bending the first also changes the second. Adding that to the model brings its error over the 25 measured
-poses from 109 mm down to 38 mm.
-
-![Predicted and measured tip positions for 25 poses](simulation/plot_25_poses.png)
-
-## Disk stress
-
-```bash
-cd disk_stress
-python disk_stress.py                  # about a minute
-```
-
-![Stress in the first disk and in v4](disk_stress/disk_stress.png)
-
-One tendon pulls with 74 N, the calculated limit of what a NEMA-23 can hold, while the center is held.
-The v4 disk uses 7% less plastic than the first one, and its highest stress is about the same (4.9 MPa in both).
-The model treats the print as solid PLA.
-
-## Arm and hand simulation
-
-![The 7-joint arm picking up a can](arm_hand_sim/grasp.gif)
-
-A different arm, in simulation only. It picks up a can using joint angles from
-[kinfast](https://github.com/VihanAggarwal/kinfast). How to run it is in [`arm_hand_sim/`](arm_hand_sim/README.md).
-
-## What this is not
-
-The soft arm's files are separate test scripts, not one program that pollinates a flower from start to finish.
-`camera_stream.py` detects the pistil but does not move the arm.
-The simulated soft arm is a model on a computer. The real arm has not run its inverse kinematics.
-
-## Notes
-
-- `best.pt` was trained with [Ultralytics](https://github.com/ultralytics/ultralytics), and its file is marked AGPL-3.0.
+- [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) trained the flower detector. The model file `best.pt` is marked AGPL-3.0.
+- [Klipper](https://www.klipper3d.org/) firmware runs the soft arm's motors.
+- [MuJoCo](https://mujoco.org/) does the physics in `arm_hand_sim/`.
+- [OpenCV](https://opencv.org/) does the image processing in the pollen counter.

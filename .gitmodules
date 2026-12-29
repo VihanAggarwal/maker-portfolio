@@ -1,0 +1,3 @@
+[submodule "kinfast"]
+	path = kinfast
+	url = https://github.com/VihanAggarwal/kinfast
