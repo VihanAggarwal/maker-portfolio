@@ -1,9 +1,3 @@
-# 352 UR5 arms, each following its own moving target. kinfast solves every pose, MuJoCo only draws them.
-#
-#   python field_of_arms.py path/to/ur5.urdf            open the window
-#   python field_of_arms.py path/to/ur5.urdf --check    solve everything and print the errors
-#
-# ur5.urdf is in the kinfast repository, under examples/assets/gallery/
 import sys
 import time
 
@@ -14,7 +8,7 @@ import numpy as np
 import torch
 
 COLUMNS, ROWS = 22, 16
-FRAMES, FPS = 150, 30        # one loop is 5 s
+FRAMES, FPS = 150, 30 
 torch.manual_seed(5)
 
 
